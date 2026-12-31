@@ -19,6 +19,14 @@ resources/semgrep.json are separate from the engine. Optional online
 packs p/owasp-top-ten and p/security-audit are fetched on request and
 are subject to their authors' terms. Neither registry pack is bundled.
 
+**Offline rule provenance verification is pending.** The 35 rules in
+resources/semgrep.json first appear together in the initial project
+commit. Review of the rule IDs, metadata and file contents found no
+external license headers, author credits, source links or explicit
+Registry references. This does not establish independent authorship.
+Any confirmed third-party adaptation will need attribution under its
+applicable terms or replacement.
+
 Additional external tools, also not bundled:
 
 - [pip-audit](https://github.com/pypa/pip-audit) (Apache-2.0)
