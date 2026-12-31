@@ -1,8 +1,25 @@
-# Spinelmere for Windows
+# Spinelmere for Windows | Gitleaks, Trivy, Semgrep and mcp-audit in one GUI
+
+Scan a project folder or ZIP before you ship. Spinelmere is a free, local-first Windows desktop app that combines four open-source security scanners and native launch checks in one antivirus-style interface. Choose your project, install missing engines from the dashboard and review one report without configuring each CLI separately.
 
 [Download Spinelmere v1.1.2 for Windows x64](https://github.com/alphovant-in/spinelmere/releases/tag/v1.1.2) · [All releases](https://github.com/alphovant-in/spinelmere/releases)
 
-Spinelmere reviews a project folder or ZIP before launch. Nine stages cover source code, dependencies, AI agent configuration, optional website checks, launch hygiene and web assets. Review findings by severity and folder, complete a manual checklist and export PDF or JSON reports. The score reflects the checks that ran. Review skipped stages before making a launch decision.
+## All-in-One Checks Included
+
+| Tool or feature | What you can check or create |
+| --- | --- |
+| Gitleaks | Secret scanning for exposed credentials and API keys |
+| Trivy | Dependency and vulnerability scanning, plus deployment misconfiguration checks |
+| Semgrep | Static code analysis (SAST) with local rules and optional online rule packs |
+| mcp-audit | MCP security checks for supported AI agent configurations |
+| Launch Hygiene | Localhost links, debug statements, placeholder text and your own list of words |
+| Asset and Web Readiness | Large assets, missing site metadata and optional authorized header, cookie and DNS checks |
+| Safe configuration generators | A blank-value `.env.example` from detected key names and security header templates for review |
+| Offline PDF Audit Certificates | A shareable score summary, plus separate detailed PDF and JSON reports |
+
+**One installer, on-demand engines.** Spinelmere does not bundle external scanner binaries. Use the dashboard to download official open-source engines into `%LOCALAPPDATA%\Spinelmere\engines\` or select a trusted tools folder. Python-based tools require Python. Optional npm audit requires Node.js. Native checks work without those tools.
+
+You can run the built-in project checks and export reports **100% locally**. The nine-stage report shows which checks ran. Review skipped checks, compare findings by folder and complete the manual launch checklist before sharing results.
 
 ## Verify the download
 
