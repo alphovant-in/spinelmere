@@ -1,19 +1,48 @@
 # Third-party licenses
 
-Spinelmere invokes independently installed tools as external processes.
-No scanner executables or registry rule packs are bundled in the installer.
+## External scanners installed on demand
 
-Gitleaks (MIT) https://github.com/gitleaks/gitleaks
-Trivy (Apache-2.0) https://github.com/aquasecurity/trivy
-Semgrep Community Edition (LGPL-2.1) https://github.com/semgrep/semgrep
-Semgrep is invoked strictly through its external CLI. Online registry rules
-are optional downloads subject to the terms of their respective authors.
-APIsec mcp-audit (MIT) https://github.com/apisec-inc/mcp-audit
-pip-audit (Apache-2.0) https://github.com/pypa/pip-audit
-npm CLI (Artistic-2.0) https://github.com/npm/cli
-Electron (MIT) https://github.com/electron/electron
-See also LICENSE.electron.txt and LICENSES.chromium.html in the install directory.
-The application uses yauzl and pend for ZIP reading. The notices follow.
+Spinelmere does not bundle these scanner binaries. The engine manager
+downloads them on demand or reuses a trusted installation. Each runs as
+a separate command-line process. The full notices below refer to the
+versions shown here. Check the upstream terms for later versions.
+
+| Scanner | License | Reference version |
+| --- | --- | --- |
+| [Gitleaks](https://github.com/gitleaks/gitleaks) | MIT | 8.30.1 |
+| [Trivy](https://github.com/aquasecurity/trivy) | Apache-2.0 | 0.77.0 |
+| [Semgrep Community Edition](https://github.com/semgrep/semgrep) | LGPL-2.1 | 1.190.0 |
+| [APIsec mcp-audit](https://github.com/apisec-inc/mcp-audit) | MIT | 1.0.0 |
+
+Semgrep runs strictly through its external CLI. The 35 offline rules in
+resources/semgrep.json are separate from the engine. Optional online
+packs p/owasp-top-ten and p/security-audit are fetched on request and
+are subject to their authors' terms. Neither registry pack is bundled.
+
+Additional external tools, also not bundled:
+
+- [pip-audit](https://github.com/pypa/pip-audit) (Apache-2.0)
+- [npm CLI](https://github.com/npm/cli) (Artistic-2.0)
+
+## Bundled npm production dependencies
+
+| Package | Version | License | Use |
+| --- | --- | --- | --- |
+| [ignore](https://github.com/kaelzhang/node-ignore) | 7.0.18 | MIT | File exclusions |
+| [yauzl](https://github.com/thejoshwolfe/yauzl) | 3.4.0 | MIT | ZIP reading |
+| [pend](https://github.com/andrewrk/node-pend) | 1.2.0 | MIT | Dependency of yauzl |
+
+## Bundled desktop runtime
+
+[Electron](https://github.com/electron/electron) 45.8.3 (MIT) includes
+[Chromium](https://www.chromium.org/) and other components under their
+own licenses. The complete runtime notices ship beside Spinelmere.exe:
+
+- LICENSE.electron.txt contains the Electron license.
+- LICENSES.chromium.html contains Chromium credits and component terms.
+
+Open these files locally to read them offline. The Electron and npm
+license texts are also reproduced below.
 
 ## apisec-inc/mcp-audit/v1.0.0/LICENSE
 
@@ -856,7 +885,7 @@ SOFTWARE.
 
 
 
-ignore (MIT) https://github.com/kaelzhang/node-ignore
+## ignore
 
 Copyright (c) 2013 Kael Zhang <i@kael.me>, contributors
 http://kael.me/
